@@ -1,0 +1,4 @@
+# dsh-human-deep-thinking: human-side deep thinking gate for the DSH composer.
+- insert:
+    - id: dsh-human-deep-thinking
+      name: dsh-human-deep-thinking

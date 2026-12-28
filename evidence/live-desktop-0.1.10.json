@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "errors": [],
+  "info": {
+    "version": "0.1.10",
+    "guard": true,
+    "dock": true,
+    "slider": {
+      "left": 414.921875,
+      "right": 758,
+      "width": 343.078125
+    },
+    "label": {
+      "text": "关",
+      "width": 132,
+      "marginLeft": "12px"
+    },
+    "card": {
+      "left": 296,
+      "right": 769,
+      "width": 473
+    },
+    "modes": [
+      "0",
+      "6",
+      "1"
+    ],
+    "bodyHasDock": true
+  }
+}

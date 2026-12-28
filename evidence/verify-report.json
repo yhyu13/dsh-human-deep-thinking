@@ -1,0 +1,135 @@
+{
+  "mode": "normal",
+  "ok": true,
+  "generatedAt": "2026-12-28T08:40:34.369Z",
+  "checks": [
+    {
+      "id": "package-shape",
+      "status": "pass",
+      "detail": "package.json has ESM host, ./client export, dsh.bundle.patch and dsh.client(web)",
+      "evidence": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        },
+        "client": {
+          "platform": "web",
+          "immediately": true,
+          "inject": [
+            "@deepseek-ai/dsh-client-ui-conversation",
+            "@deepseek-ai/dsh-client-ui-settings"
+          ]
+        }
+      }
+    },
+    {
+      "id": "client-in-sync",
+      "status": "pass",
+      "detail": "lib/client.js exactly matches template + inlined lib/core.js",
+      "evidence": {
+        "expectedBytes": 33826,
+        "actualBytes": 33826
+      }
+    },
+    {
+      "id": "no-unsafe-html",
+      "status": "pass",
+      "detail": "client template has no innerHTML/document.write/eval/new Function sinks",
+      "evidence": {
+        "hits": []
+      }
+    },
+    {
+      "id": "syntax-check",
+      "status": "pass",
+      "detail": "node --check on host/core/client and Python py_compile on ui_e2e.py",
+      "evidence": {
+        "js": [
+          {
+            "f": "dsh-human-deep-thinking/lib/index.js",
+            "code": 0
+          },
+          {
+            "f": "dsh-human-deep-thinking/lib/core.js",
+            "code": 0
+          },
+          {
+            "f": "dsh-human-deep-thinking/lib/client.js",
+            "code": 0
+          }
+        ],
+        "py": 0
+      }
+    },
+    {
+      "id": "unit-tests",
+      "status": "pass",
+      "detail": "node --test test/core.test.mjs: tests=28, pass=28, fail=0",
+      "evidence": {
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "e2e-evidence",
+      "status": "pass",
+      "detail": "isolated real DSH E2E evidence passes all required checks (37 checks)",
+      "evidence": {
+        "ok": true,
+        "uiOk": true,
+        "missing": [],
+        "failed": [],
+        "stepsOk": true,
+        "finishedAt": "2026-12-28T05:07:24.736Z"
+      }
+    },
+    {
+      "id": "e2e-no-raw-token",
+      "status": "pass",
+      "detail": "E2E evidence has no raw host token",
+      "evidence": {}
+    },
+    {
+      "id": "required-docs",
+      "status": "pass",
+      "detail": "required docs/workbench/review/manifest exist; spec has full sections and sufficient size",
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "id": "tasks-all-done",
+      "status": "pass",
+      "detail": "tasks.md has T001–T043 all checked",
+      "evidence": {
+        "checked": 43,
+        "unchecked": 0
+      }
+    },
+    {
+      "id": "workbench-markers",
+      "status": "pass",
+      "detail": "single-file workbench includes progress data, diagram SVG, T/S ids and plugin name",
+      "evidence": {
+        "bytes": 818351,
+        "missing": []
+      }
+    },
+    {
+      "id": "manifest-check",
+      "status": "pass",
+      "detail": "MANIFEST.sha256.json hashes match every listed deliverable",
+      "evidence": {
+        "files": 40,
+        "bad": []
+      }
+    },
+    {
+      "id": "no-raw-token",
+      "status": "pass",
+      "detail": "text deliverables contain no raw DSH host token",
+      "evidence": {
+        "hits": []
+      }
+    }
+  ],
+  "failed": []
+}

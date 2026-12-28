@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 007 Workbench — Human Deep Thinking</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#18223b;--muted:#66708a;--line:#e3e7f1;--blue:#4d6bfe;--green:#16835a;--amber:#b25e09;--pink:#d94f8a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#edf2ff,#f9f5ff 45%,#f4f8f5);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px}
+header{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:19px;margin:0 0 14px}
+.sub{color:var(--muted);margin:0}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#e8f7ef;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 28px rgba(31,44,82,.06)}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.kpi .num{font-size:32px;font-weight:800;letter-spacing:-.03em}.kpi .lbl{color:var(--muted);font-size:12px}.kpi .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.cols{grid-template-columns:1.15fr .85fr}.cols2{grid-template-columns:1fr 1fr}
+.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--blue) 0 {{PCT}}%,#e7ebf5 {{PCT}}% 100%);display:grid;place-items:center;flex:0 0 auto}.donut i{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:26px}
+.row{display:flex;gap:18px;align-items:center}.statline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:13px}.statline b{font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:9px;margin-top:8px}.bar{display:grid;grid-template-columns:86px 1fr 38px;align-items:center;gap:8px;font-size:12px}.track{height:10px;border-radius:99px;background:#edf0f7;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--blue)}.fill.g{background:var(--green)}.fill.a{background:var(--amber)}.fill.p{background:var(--pink)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+td.ok,.ok{color:var(--green);font-weight:700}td.bad,.bad{color:#b42318;font-weight:700}td.wait,.wait{color:var(--amber);font-weight:700}
+.links a{display:inline-flex;margin:4px 6px 4px 0;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fbfcff;color:#27448f;text-decoration:none;font-size:12px;font-weight:600}.links a:hover{background:#eef3ff}
+section{margin-top:14px}.mermaid{background:#0f172a;color:#d8e2ff;border-radius:12px;padding:12px;font:12px/1.55 Consolas,monospace;overflow:auto;margin:12px 0 0}
+.sess{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:11px;margin:6px 0;font-size:12px}.sess b{color:#2a4bb5}.sess em{font-style:normal;font-size:11px}
+figure{margin:0;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:7px 9px;font-size:11px;color:var(--muted)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lead{font-size:13px;color:var(--muted)}
+footer{margin-top:22px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.cols,.cols2{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-progress='{{PROGRESS_JSON}}'>
+<div class="wrap">
+<header>
+  <div><h1>🧠 Human Deep Thinking<br><span style="font-size:20px;color:#50608a">Spec 007 · Workbench</span></h1><p class="sub">全新插件 dsh-human-deep-thinking · Agent 会 deep think，人也不能全靠手速</p></div>
+  <div><span class="pill">{{STATUS}}</span><p class="sub" style="margin-top:8px;text-align:right">updated {{UPDATED}}</p><div class="links" style="margin-top:6px;max-width:680px;text-align:right">{{LINKS}}</div></div>
+</header>
+<div class="grid kpis">
+  <div class="card kpi"><div class="lbl">SPEC TASKS</div><div class="num">{{DONE}}/{{TOTAL}}</div><div class="hint">tasks.md checked · {{PCT}}%</div></div>
+  <div class="card kpi"><div class="lbl">REAL DSH E2E</div><div class="num">{{E2E_PASS}}/{{E2E_TOTAL}}</div><div class="hint">real host + Playwright · {{E2E_STATUS}}</div></div>
+  <div class="card kpi"><div class="lbl">VERIFY</div><div class="num">{{VERIFY_STATUS}}</div><div class="hint">negative: {{NEG_STATUS}}</div></div>
+  <div class="card kpi"><div class="lbl">COUNCIL BLOCKERS</div><div class="num">{{UNRESOLVED}}</div><div class="hint">unresolved · {{BLOCKERS_TOTAL}} total</div></div>
+</div>
+<div class="grid cols">
+  <div class="card">
+    <h2>推进总览 / Progress</h2>
+    <div class="row"><div class="donut"><i>{{PCT}}%</i></div><div style="flex:1">
+      <div class="statline"><span>交付完成度（tasks）</span><b>{{DONE}}/{{TOTAL}} = {{PCT}}%</b></div>
+      <div class="statline"><span>验收完成度（verify checks）</span><b>{{VERIFY_PASS}}</b></div>
+      <div class="statline"><span>E2E 检查</span><b>{{E2E_PASS}}/{{E2E_TOTAL}}</b></div>
+      <div class="statline"><span>review 前未推进 task</span><b>{{REVIEW_PENDING}}</b></div>
+      <div class="statline"><span>未决问题</span><b>{{QUESTIONS_OPEN}}</b></div>
+    </div></div>
+  </div>
+  <div class="card">
+    <h2>Done / Todo / Blocking / Questions</h2>
+    <div class="bars">
+      <div class="bar"><span>Done</span><div class="track"><div class="fill g" style="width:{{W_DONE}}%"></div></div><b>{{DONE}}</b></div>
+      <div class="bar"><span>Todo</span><div class="track"><div class="fill a" style="width:{{W_TODO}}%"></div></div><b>{{TODO}}</b></div>
+      <div class="bar"><span>Blocking</span><div class="track"><div class="fill p" style="width:{{W_BLOCK}}%"></div></div><b>{{UNRESOLVED}}</b></div>
+      <div class="bar"><span>Questions</span><div class="track"><div class="fill" style="width:{{W_Q}}%"></div></div><b>{{QUESTIONS_OPEN}}</b></div>
+      <div class="bar"><span>Review queue</span><div class="track"><div class="fill" style="width:{{W_REVIEW}}%"></div></div><b>{{REVIEW_PENDING}}</b></div>
+    </div>
+    <p class="lead" style="margin:12px 0 0">Mermaid 依赖图源也保存在 dependencies.md；workbench 内嵌离线 SVG 版本。</p>
+  </div>
+</div>
+<section class="card">
+  <h2>架构图 / Runtime architecture</h2>
+  <svg viewBox="0 0 1260 330" role="img" aria-label="Architecture diagram">
+    <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f6b8f"/></marker></defs>
+    <style>.box{fill:#fff;stroke:#c7cde0;stroke-width:1.5}.t{font:600 14px Segoe UI,Arial;fill:#172033}.s{font:12px Segoe UI,Arial;fill:#5d6680}.l{stroke:#5f6b8f;stroke-width:1.8;fill:none;marker-end:url(#arrow)}.ttl{font:700 15px Segoe UI,Arial;fill:#1d2a4d}</style>
+    <rect x="15" y="110" width="150" height="70" rx="14" class="box"/><text x="34" y="140" class="t">Human input</text><text x="34" y="160" class="s">typing · paste · voice</text>
+    <rect x="210" y="100" width="165" height="90" rx="14" class="box"/><text x="228" y="132" class="t">DSH composer</text><text x="228" y="152" class="s">data-composer-input</text><text x="228" y="170" class="s">native attachments</text>
+    <rect x="210" y="245" width="165" height="65" rx="14" class="box"/><text x="228" y="275" class="t">Media picker</text><text x="228" y="293" class="s">FileReader data URL</text>
+    <rect x="425" y="85" width="175" height="120" rx="14" class="box"/><text x="441" y="116" class="t">HDT dock</text><text x="441" y="136" class="s">conversation.input.dock</text><text x="441" y="154" class="s">useInput + sync</text><text x="441" y="172" class="s">250ms countdown</text><text x="441" y="190" class="s">status + notice</text>
+    <rect x="425" y="245" width="175" height="65" rx="14" class="box"/><text x="441" y="275" class="t">lib/core.js</text><text x="441" y="293" class="s">pure state machine</text>
+    <rect x="665" y="75" width="180" height="105" rx="14" class="box"/><text x="681" y="106" class="t">Capture guard</text><text x="681" y="126" class="s">window keydown capture</text><text x="681" y="144" class="s">pointerdown / click capture</text><text x="681" y="162" class="s">explicit _primary send button</text>
+    <rect x="665" y="245" width="180" height="65" rx="14" class="box"/><text x="681" y="275" class="t">localStorage</text><text x="681" y="293" class="s">mode · media · persistent</text>
+    <rect x="910" y="85" width="160" height="75" rx="14" class="box"/><text x="927" y="116" class="t">Native submit</text><text x="927" y="137" class="s">allowed → untouched</text>
+    <rect x="910" y="215" width="160" height="75" rx="14" class="box"/><text x="927" y="246" class="t">Blocked</text><text x="927" y="267" class="s">preventDefault + pulse</text>
+    <rect x="1100" y="85" width="145" height="75" rx="14" class="box"/><text x="1114" y="116" class="t">Session message</text><text x="1114" y="137" class="s">host / model</text>
+    <path d="M165,145 H210" class="l"/><path d="M210,278 H185 V180 H210" class="l"/><path d="M375,145 H425" class="l"/><path d="M600,145 H665" class="l"/><path d="M600,278 H665" class="l"/><path d="M512,205 V245" class="l"/><path d="M845,126 H910" class="l"/><path d="M845,250 H910" class="l"/><path d="M1070,122 H1100" class="l"/>
+    <text x="35" y="35" class="ttl">dsh-human-deep-thinking — runtime architecture</text>
+  </svg>
+  <p class="lead">客户端 dock 通过 useInput 同步草稿与附件；所有门槛只由 lib/core.js 判定；守卫在 window 捕获阶段拦住 Enter 与发送按钮，允许时完全交还原生 submit。</p>
+</section>
+<section class="card">
+  <h2>依赖图 / Dependency graph</h2>
+  <svg viewBox="0 0 1240 350" role="img" aria-label="Dependency graph T001-T012">
+    <style>.n{fill:#f7f9ff;stroke:#b9c4e6;stroke-width:1.5}.t{font:700 13px Segoe UI,Arial;fill:#1d2a4d}.d{stroke:#7f8db3;stroke-width:1.6;fill:none;marker-end:url(#arrow2)}</style>
+    <defs><marker id="arrow2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7f8db3"/></marker></defs>
+    <rect x="20" y="95" width="120" height="48" rx="12" class="n"/><text x="38" y="125" class="t">T001 spec</text>
+    <rect x="190" y="45" width="150" height="48" rx="12" class="n"/><text x="208" y="75" class="t">T002 core + unit</text>
+    <rect x="190" y="125" width="150" height="48" rx="12" class="n"/><text x="208" y="155" class="t">T003 dock/UI</text>
+    <rect x="190" y="205" width="150" height="48" rx="12" class="n"/><text x="208" y="235" class="t">T005 scripts/docs</text>
+    <rect x="400" y="85" width="160" height="48" rx="12" class="n"/><text x="418" y="115" class="t">T004 guard wiring</text>
+    <rect x="400" y="185" width="180" height="48" rx="12" class="n"/><text x="418" y="215" class="t">T006 DSH E2E</text>
+    <rect x="640" y="130" width="160" height="48" rx="12" class="n"/><text x="658" y="160" class="t">T007 tests pass</text>
+    <rect x="850" y="65" width="150" height="48" rx="12" class="n"/><text x="868" y="95" class="t">T008 self review</text>
+    <rect x="850" y="135" width="180" height="48" rx="12" class="n"/><text x="868" y="165" class="t">T009 council R1/R2</text>
+    <rect x="850" y="205" width="170" height="48" rx="12" class="n"/><text x="868" y="235" class="t">T010 verify ±</text>
+    <rect x="1060" y="105" width="160" height="48" rx="12" class="n"/><text x="1078" y="135" class="t">T011 workbench/docs</text>
+    <rect x="1060" y="190" width="160" height="48" rx="12" class="n"/><text x="1078" y="220" class="t">T012 final audit</text>
+    <path d="M140,119 C165,119 165,70 190,70" class="d"/><path d="M140,119 C165,119 165,149 190,149" class="d"/><path d="M140,119 C165,119 165,229 190,229" class="d"/>
+    <path d="M340,70 C370,70 370,109 400,109" class="d"/><path d="M340,149 C370,149 370,120 400,120" class="d"/><path d="M340,229 C370,229 370,210 400,210" class="d"/>
+    <path d="M560,109 C600,109 600,150 640,150" class="d"/><path d="M580,209 C610,209 610,170 640,160" class="d"/>
+    <path d="M800,150 C825,150 825,89 850,89" class="d"/><path d="M800,154 C825,154 825,159 850,159" class="d"/>
+    <path d="M940,89 C970,89 970,150 1000,150" class="d"/><path d="M1030,159 C1040,159 1045,229 1060,229" class="d"/>
+    <path d="M1020,229 C1040,229 1045,130 1060,129" class="d"/>
+    <text x="24" y="25" font-size="15" font-weight="700" fill="#1d2a4d">Task DAG (source of truth: dependencies.md; Mermaid source there)</text>
+  </svg>
+  <pre class="mermaid">flowchart LR
+  T001 --> T002 & T003 & T005
+  T002 & T003 --> T004
+  T003 & T004 & T005 --> T006
+  T004 & T006 --> T007
+  T007 --> T008 --> T009 --> T010 --> T011 --> T012</pre>
+</section>
+<section class="card">
+  <h2>会话计划 / S0–S4</h2>
+  <div class="grid cols2"><div>{{SESSION_CARDS}}</div><div class="lead"><p><b>Step 1（并行）</b>：S0 spec+client / S1 core / S2 scout。</p><p><b>Step 2</b>：S1+S2 出口后，S0b 跑真实 DSH E2E，S3 写文档。</p><p><b>Step 3</b>：S4 三席隔离评审 R1 → R2。</p><p><b>Step 4</b>：S0c 修复、verify、workbench、final audit。</p></div></div>
+</section>
+<section class="grid cols2">
+  <div class="card"><h2>任务清单 / Tasks</h2><table><thead><tr><th>ID</th><th>任务</th><th>状态</th></tr></thead><tbody>{{TASK_LIST}}</tbody></table></div>
+  <div class="card"><h2>验收检查 / Verify checks</h2><table><thead><tr><th>Check</th><th>状态</th><th>说明</th></tr></thead><tbody>{{CHECKS_ROWS}}</tbody></table></div>
+</section>
+<section class="card">
+  <h2>真实 DSH E2E 检查 / Evidence</h2>
+  <table><thead><tr><th>Check</th><th>状态</th><th>说明</th></tr></thead><tbody>{{UI_ROWS}}</tbody></table>
+</section>
+<section class="card">
+  <h2>截图 / Screenshots</h2>
+  <div class="shots">{{SHOTS}}</div>
+</section>
+<footer><span>Spec 007 · dsh-human-deep-thinking 0.1.10 · single-file workbench (inline CSS/SVG/base64 images)</span><span>generated from repo artifacts; no external CDN</span></footer>
+</div>
+</body>
+</html>

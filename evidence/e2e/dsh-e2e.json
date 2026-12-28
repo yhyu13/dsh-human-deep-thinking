@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "ok": true,
+  "startedAt": "2026-12-28T05:05:57.256Z",
+  "finishedAt": "2026-12-28T05:07:24.736Z",
+  "pluginDir": "C:\\Git-repo-AI\\6_Dev\\DSH_Plugin\\dsh-human-deep-thinking",
+  "hostUrl": "http://127.0.0.1:60784/?token=[REDACTED]",
+  "hostOutTail": "",
+  "hostErrTail": "",
+  "steps": [
+    {
+      "id": "credentials-copied",
+      "ok": true,
+      "detail": "credentials copied into isolated DSH_HOME (contents not logged)",
+      "extra": {
+        ".credentials.yaml": true,
+        ".env": true
+      }
+    },
+    {
+      "id": "profile-init",
+      "ok": true,
+      "detail": "isolated e2e profile initialized from web template",
+      "extra": {
+        "exitCode": 0,
+        "stderrTail": ""
+      }
+    },
+    {
+      "id": "model-overlay",
+      "ok": true,
+      "detail": "isolated profile model set to deepseek-account/deepseek-flash/low"
+    },
+    {
+      "id": "plugin-installed",
+      "ok": true,
+      "detail": "plugin linked into isolated profile and listed by --dump-config",
+      "extra": {
+        "exitCode": 0,
+        "listed": true,
+        "stdoutTail": "lls:\n            - official-plugins\n            - personalized-pages\n      - id: present\n        name: '@deepseek-ai/dsh-tool-present'\n      - id: tool-plugin-manager\n        name: '@deepseek-ai/dsh-plugin-manager/tools'\n        disabled: !!js \"!ctx.get('profileContext')\"\n      - id: tool-plugin-market\n        name: '@deepseek-ai/dsh-plugin-market/tools'\n        disabled: !!js \"!ctx.get('profileContext')\"\n# == dsh-human-deep-thinking\n- id: dsh-human-deep-thinking\n  name: dsh-human-deep-thinking\n",
+        "stderrTail": ""
+      }
+    },
+    {
+      "id": "workspace-fixture",
+      "ok": true,
+      "detail": "isolated workspace registry created in temp work dir",
+      "extra": {
+        "workspaceId": "b1382da0-e08c-429f-9c0c-afded7930b6a"
+      }
+    },
+    {
+      "id": "host-url",
+      "ok": true,
+      "detail": "dsh web printed tokenized URL"
+    },
+    {
+      "id": "host-http",
+      "ok": true,
+      "detail": "tokenized host URL reachable"
+    },
+    {
+      "id": "ui-driver",
+      "ok": true,
+      "detail": "Playwright UI driver completed",
+      "extra": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "report": {
+          "ok": true,
+          "checks": [
+            {
+              "id": "dock-mounted",
+              "status": "pass",
+              "detail": "real DSH session created; plugin dock mounted with guard in default off mode",
+              "evidence": {
+                "state": {
+                  "guard": true,
+                  "version": "0.1.10",
+                  "dock": true,
+                  "allowed": "true",
+                  "reasons": "",
+                  "status": "自由发送",
+                  "mode": "off",
+                  "mediaToggle": "false",
+                  "persistentToggle": "false",
+                  "timePill": "⏳ 时间不限",
+                  "effortText": "🔥 努力值关闭",
+                  "mediaState": "🖼 媒体不限",
+                  "notice": null,
+                  "composer": "",
+                  "userMessages": 1,
+                  "sendDisabled": true,
+                  "sendLabel": "发送消息",
+                  "state": {
+                    "mode": "off",
+                    "requireMedia": false,
+                    "persistent": false,
+                    "typingStartedAt": null,
+                    "lastActivityAt": null,
+                    "effort": 0,
+                    "effortAt": 1798434365387,
+                    "mediaCount": 0,
+                    "draft": ""
+                  },
+                  "storage": null
+                }
+              }
+            },
+            {
+              "id": "dock-width-matches-card",
+              "status": "pass",
+              "detail": "dock root has the same left/right edges and width as the composer card at 1440px",
+              "evidence": {
+                "dock": {
+                  "left": 326.609375,
+                  "right": 1101,
+                  "width": 774.390625
+                },
+                "card": {
+                  "left": 326.609375,
+                  "right": 1101,
+                  "width": 774.390625
+                },
+                "leftDiff": 0,
+                "rightDiff": 0,
+                "widthDiff": 0,
+                "viewport": 1440
+              }
+            },
+            {
+              "id": "dock-width-matches-card-narrow",
+              "status": "pass",
+              "detail": "dock root still matches the composer card at a 900px viewport",
+              "evidence": {
+                "dock": {
+                  "left": 118.5,
+                  "right": 830.5,
+                  "width": 712
+                },
+                "card": {
+                  "left": 118.5,
+                  "right": 830.5,
+                  "width": 712
+                },
+                "leftDiff": 0,
+                "rightDiff": 0,
+                "widthDiff": 0,
+                "viewport": 900
+              }
+            },
+            {
+              "id": "depth-slider-present",
+              "status": "pass",
+              "detail": "the dock exposes one 0..6 range slider for the seven time levels (no buttons)",
+              "evidence": {
+                "min": "0",
+                "max": "6",
+                "step": "1",
+                "value": "0",
+                "label": "关",
+                "legacyModeButtons": 0
+              }
+            },
+            {
+              "id": "slider-width-stable-across-labels",
+              "status": "pass",
+              "detail": "slider and label widths stay fixed and separated when switching from 关 to Ultra · 10min",
+              "evidence": {
+                "off": {
+                  "sliderWidth": 308.71875,
+                  "labelWidth": 132,
+                  "gap": 20,
+                  "label": "关"
+                },
+                "ultra": {
+                  "sliderWidth": 308.71875,
+                  "labelWidth": 132,
+                  "gap": 20,
+                  "label": "Ultra · 10min"
+                }
+              }
+            },
+            {
+              "id": "off-immediate",
+              "status": "pass",
+              "detail": "off mode sends immediately via Enter",
+              "evidence": {
+                "elapsedSeconds": 0.39,
+                "messages": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "id": "low-blocked-initial",
+              "status": "pass",
+              "detail": "Low mode blocks immediately after the first non-empty draft input",
+              "evidence": {
+                "state": {
+                  "mode": "low",
+                  "allowed": "false",
+                  "reasons": "time",
+                  "timePill": "⏳ 思考 0:30",
+                  "status": "再想 0:30"
+                }
+              }
+            },
+            {
+              "id": "guard-scope-outside-composer",
+              "status": "pass",
+              "detail": "an Enter keydown on an unrelated textarea outside the composer is not intercepted",
+              "evidence": {
+                "defaultPrevented": false
+              }
+            },
+            {
+              "id": "guard-no-guess-fallback",
+              "status": "pass",
+              "detail": "a decoy button appended after the real send button is not treated as the send control",
+              "evidence": {
+                "defaultPrevented": false
+              }
+            },
+            {
+              "id": "guard-no-primary-fail-open",
+              "status": "pass",
+              "detail": "when the explicit _primary send control is absent, the click guard does not guess by label and does not block",
+              "evidence": {
+                "defaultPrevented": false
+              }
+            },
+            {
+              "id": "low-enter-blocked",
+              "status": "pass",
+              "detail": "Enter is blocked before 30s and the draft is preserved",
+              "evidence": {
+                "state": {
+                  "allowed": "false",
+                  "reasons": "time",
+                  "composer": "HDT_LOW_DRAFT",
+                  "userMessages": 2
+                }
+              }
+            },
+            {
+              "id": "low-button-blocked",
+              "status": "pass",
+              "detail": "native send button is also blocked before 30s",
+              "evidence": {
+                "clicked": "发送消息",
+                "state": {
+                  "allowed": "false",
+                  "reasons": "time",
+                  "composer": "HDT_LOW_DRAFT",
+                  "userMessages": 2
+                }
+              }
+            },
+            {
+              "id": "low-allowed-after-30s",
+              "status": "pass",
+              "detail": "Low becomes sendable only after the real 30s clock and the draft is still intact",
+              "evidence": {
+                "waitedSinceCheckSeconds": 28.71,
+                "timePill": "⏳ 思考时间已满",
+                "status": "可以发送了，深呼吸一下"
+              }
+            },
+            {
+              "id": "low-sends-after-30s",
+              "status": "pass",
+              "detail": "Enter sends after the 30s threshold is met",
+              "evidence": {
+                "messages": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "id": "max-blocked-300s",
+              "status": "pass",
+              "detail": "Max mode blocks and advertises the 300 second requirement",
+              "evidence": {
+                "reasons": "time",
+                "timePill": "⏳ 思考 5:00",
+                "status": "再想 5:00"
+              }
+            },
+            {
+              "id": "max-allowed-after-300s-boundary",
+              "status": "pass",
+              "detail": "Max allows once elapsed >= 300s (test accelerates stored typingStartedAt by 301s; unit tests cover the exact boundary)",
+              "evidence": {
+                "timePill": "⏳ 思考时间已满"
+              }
+            },
+            {
+              "id": "max-button-sends",
+              "status": "pass",
+              "detail": "native send button sends after the Max gate passes",
+              "evidence": {
+                "clicked": "发送消息",
+                "messages": [
+                  3,
+                  4
+                ]
+              }
+            },
+            {
+              "id": "ultra-10min-gate",
+              "status": "pass",
+              "detail": "Ultra mode blocks and advertises a 10 minute (600s) requirement",
+              "evidence": {
+                "mode": "ultra",
+                "reasons": "time",
+                "timePill": "⏳ 思考 10:00"
+              }
+            },
+            {
+              "id": "media-blocks-text",
+              "status": "pass",
+              "detail": "media-required blocks a text-only reply",
+              "evidence": {
+                "reasons": "media",
+                "mediaState": "🖼 还缺媒体"
+              }
+            },
+            {
+              "id": "media-text-enter-blocked",
+              "status": "pass",
+              "detail": "Enter is blocked for a text-only reply when media is required",
+              "evidence": {
+                "composer": "HDT_MEDIA_TEXT_ONLY"
+              }
+            },
+            {
+              "id": "media-picker-removed",
+              "status": "pass",
+              "detail": "the +媒体 button, hidden file picker and 1.5MB limit are gone",
+              "evidence": {
+                "mediaButton": false,
+                "fileInput": false
+              }
+            },
+            {
+              "id": "media-native-image-attachment-passes",
+              "status": "pass",
+              "detail": "a valid native DSH image attachment satisfies the media gate and the native send button becomes enabled",
+              "evidence": {
+                "mediaState": "🖼 媒体已满足",
+                "sendDisabled": false,
+                "sendLabel": "发送消息"
+              }
+            },
+            {
+              "id": "media-native-image-sends",
+              "status": "pass",
+              "detail": "reply with a native image attachment sends",
+              "evidence": {
+                "messages": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "media-embed-initially-blocked",
+              "status": "pass",
+              "detail": "after send clears the draft, the next text-only reply is blocked again",
+              "evidence": {
+                "reasons": "media"
+              }
+            },
+            {
+              "id": "media-embed-passes",
+              "status": "pass",
+              "detail": "a media Markdown embed already present in the composer satisfies the media gate (no plugin picker needed)",
+              "evidence": {
+                "composerHead": "HDT_MEDIA_EMBED\n![tiny](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSnc",
+                "mediaState": "🖼 媒体已满足"
+              }
+            },
+            {
+              "id": "media-embed-sends",
+              "status": "pass",
+              "detail": "reply containing the media embed sends",
+              "evidence": {
+                "messages": [
+                  5,
+                  6
+                ]
+              }
+            },
+            {
+              "id": "effort-reaches-threshold",
+              "status": "pass",
+              "detail": "continuous typing raises effort to 100 and unlocks sending",
+              "evidence": {
+                "effort": 100,
+                "effortText": "🔥 努力值 100/100"
+              }
+            },
+            {
+              "id": "effort-decays-on-pause",
+              "status": "pass",
+              "detail": "a pause longer than the 2.5s grace causes effort to decay below threshold and blocks again",
+              "evidence": {
+                "effort": 92.08800000000001,
+                "effortText": "🔥 努力值 92/100 ↓",
+                "reasons": "effort"
+              }
+            },
+            {
+              "id": "effort-paused-enter-blocked",
+              "status": "pass",
+              "detail": "Enter during decay is blocked and the draft remains",
+              "evidence": {
+                "composer": "HDT_ULTRA_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            {
+              "id": "effort-recovers-with-typing",
+              "status": "pass",
+              "detail": "typing again raises effort back to 100 and unlocks",
+              "evidence": {
+                "effort": 100,
+                "composerTail": "aaaaaaaaaaaaaaaaaaaa",
+                "active": "DIV:true"
+              }
+            },
+            {
+              "id": "effort-sends-at-threshold",
+              "status": "pass",
+              "detail": "reply sends when effort reaches the threshold",
+              "evidence": {
+                "messages": [
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "id": "settings-written",
+              "status": "pass",
+              "detail": "settings are written to localStorage as mode=low, requireMedia=true, persistent=true",
+              "evidence": {
+                "storage": {
+                  "mode": "low",
+                  "requireMedia": true,
+                  "persistent": true
+                }
+              }
+            },
+            {
+              "id": "settings-survive-reload",
+              "status": "pass",
+              "detail": "after page reload the dock and all three settings are restored from localStorage",
+              "evidence": {
+                "dock": true,
+                "mode": "low",
+                "mediaToggle": "true",
+                "persistentToggle": "true"
+              }
+            },
+            {
+              "id": "dispose-precondition-blocked",
+              "status": "pass",
+              "detail": "before dispose, Low mode blocks the fresh draft",
+              "evidence": {
+                "reasons": "time,media,effort"
+              }
+            },
+            {
+              "id": "dispose-removes-guard",
+              "status": "pass",
+              "detail": "api.dispose() removes the guard and listeners",
+              "evidence": {
+                "guard": false
+              }
+            },
+            {
+              "id": "dispose-allows-send",
+              "status": "pass",
+              "detail": "after dispose the native composer sends without the plugin guard",
+              "evidence": {
+                "messages": [
+                  7,
+                  8
+                ]
+              }
+            },
+            {
+              "id": "no-plugin-errors",
+              "status": "pass",
+              "detail": "no page errors and no plugin console errors",
+              "evidence": {
+                "errors": []
+              }
+            }
+          ],
+          "info": {
+            "signedIn": true,
+            "noticeClosed": true,
+            "consoleErrors": [],
+            "pluginErrors": []
+          }
+        }
+      }
+    }
+  ],
+  "ui": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "dock-mounted",
+        "status": "pass",
+        "detail": "real DSH session created; plugin dock mounted with guard in default off mode",
+        "evidence": {
+          "state": {
+            "guard": true,
+            "version": "0.1.10",
+            "dock": true,
+            "allowed": "true",
+            "reasons": "",
+            "status": "自由发送",
+            "mode": "off",
+            "mediaToggle": "false",
+            "persistentToggle": "false",
+            "timePill": "⏳ 时间不限",
+            "effortText": "🔥 努力值关闭",
+            "mediaState": "🖼 媒体不限",
+            "notice": null,
+            "composer": "",
+            "userMessages": 1,
+            "sendDisabled": true,
+            "sendLabel": "发送消息",
+            "state": {
+              "mode": "off",
+              "requireMedia": false,
+              "persistent": false,
+              "typingStartedAt": null,
+              "lastActivityAt": null,
+              "effort": 0,
+              "effortAt": 1798434365387,
+              "mediaCount": 0,
+              "draft": ""
+            },
+            "storage": null
+          }
+        }
+      },
+      {
+        "id": "dock-width-matches-card",
+        "status": "pass",
+        "detail": "dock root has the same left/right edges and width as the composer card at 1440px",
+        "evidence": {
+          "dock": {
+            "left": 326.609375,
+            "right": 1101,
+            "width": 774.390625
+          },
+          "card": {
+            "left": 326.609375,
+            "right": 1101,
+            "width": 774.390625
+          },
+          "leftDiff": 0,
+          "rightDiff": 0,
+          "widthDiff": 0,
+          "viewport": 1440
+        }
+      },
+      {
+        "id": "dock-width-matches-card-narrow",
+        "status": "pass",
+        "detail": "dock root still matches the composer card at a 900px viewport",
+        "evidence": {
+          "dock": {
+            "left": 118.5,
+            "right": 830.5,
+            "width": 712
+          },
+          "card": {
+            "left": 118.5,
+            "right": 830.5,
+            "width": 712
+          },
+          "leftDiff": 0,
+          "rightDiff": 0,
+          "widthDiff": 0,
+          "viewport": 900
+        }
+      },
+      {
+        "id": "depth-slider-present",
+        "status": "pass",
+        "detail": "the dock exposes one 0..6 range slider for the seven time levels (no buttons)",
+        "evidence": {
+          "min": "0",
+          "max": "6",
+          "step": "1",
+          "value": "0",
+          "label": "关",
+          "legacyModeButtons": 0
+        }
+      },
+      {
+        "id": "slider-width-stable-across-labels",
+        "status": "pass",
+        "detail": "slider and label widths stay fixed and separated when switching from 关 to Ultra · 10min",
+        "evidence": {
+          "off": {
+            "sliderWidth": 308.71875,
+            "labelWidth": 132,
+            "gap": 20,
+            "label": "关"
+          },
+          "ultra": {
+            "sliderWidth": 308.71875,
+            "labelWidth": 132,
+            "gap": 20,
+            "label": "Ultra · 10min"
+          }
+        }
+      },
+      {
+        "id": "off-immediate",
+        "status": "pass",
+        "detail": "off mode sends immediately via Enter",
+        "evidence": {
+          "elapsedSeconds": 0.39,
+          "messages": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "low-blocked-initial",
+        "status": "pass",
+        "detail": "Low mode blocks immediately after the first non-empty draft input",
+        "evidence": {
+          "state": {
+            "mode": "low",
+            "allowed": "false",
+            "reasons": "time",
+            "timePill": "⏳ 思考 0:30",
+            "status": "再想 0:30"
+          }
+        }
+      },
+      {
+        "id": "guard-scope-outside-composer",
+        "status": "pass",
+        "detail": "an Enter keydown on an unrelated textarea outside the composer is not intercepted",
+        "evidence": {
+          "defaultPrevented": false
+        }
+      },
+      {
+        "id": "guard-no-guess-fallback",
+        "status": "pass",
+        "detail": "a decoy button appended after the real send button is not treated as the send control",
+        "evidence": {
+          "defaultPrevented": false
+        }
+      },
+      {
+        "id": "guard-no-primary-fail-open",
+        "status": "pass",
+        "detail": "when the explicit _primary send control is absent, the click guard does not guess by label and does not block",
+        "evidence": {
+          "defaultPrevented": false
+        }
+      },
+      {
+        "id": "low-enter-blocked",
+        "status": "pass",
+        "detail": "Enter is blocked before 30s and the draft is preserved",
+        "evidence": {
+          "state": {
+            "allowed": "false",
+            "reasons": "time",
+            "composer": "HDT_LOW_DRAFT",
+            "userMessages": 2
+          }
+        }
+      },
+      {
+        "id": "low-button-blocked",
+        "status": "pass",
+        "detail": "native send button is also blocked before 30s",
+        "evidence": {
+          "clicked": "发送消息",
+          "state": {
+            "allowed": "false",
+            "reasons": "time",
+            "composer": "HDT_LOW_DRAFT",
+            "userMessages": 2
+          }
+        }
+      },
+      {
+        "id": "low-allowed-after-30s",
+        "status": "pass",
+        "detail": "Low becomes sendable only after the real 30s clock and the draft is still intact",
+        "evidence": {
+          "waitedSinceCheckSeconds": 28.71,
+          "timePill": "⏳ 思考时间已满",
+          "status": "可以发送了，深呼吸一下"
+        }
+      },
+      {
+        "id": "low-sends-after-30s",
+        "status": "pass",
+        "detail": "Enter sends after the 30s threshold is met",
+        "evidence": {
+          "messages": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": "max-blocked-300s",
+        "status": "pass",
+        "detail": "Max mode blocks and advertises the 300 second requirement",
+        "evidence": {
+          "reasons": "time",
+          "timePill": "⏳ 思考 5:00",
+          "status": "再想 5:00"
+        }
+      },
+      {
+        "id": "max-allowed-after-300s-boundary",
+        "status": "pass",
+        "detail": "Max allows once elapsed >= 300s (test accelerates stored typingStartedAt by 301s; unit tests cover the exact boundary)",
+        "evidence": {
+          "timePill": "⏳ 思考时间已满"
+        }
+      },
+      {
+        "id": "max-button-sends",
+        "status": "pass",
+        "detail": "native send button sends after the Max gate passes",
+        "evidence": {
+          "clicked": "发送消息",
+          "messages": [
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "id": "ultra-10min-gate",
+        "status": "pass",
+        "detail": "Ultra mode blocks and advertises a 10 minute (600s) requirement",
+        "evidence": {
+          "mode": "ultra",
+          "reasons": "time",
+          "timePill": "⏳ 思考 10:00"
+        }
+      },
+      {
+        "id": "media-blocks-text",
+        "status": "pass",
+        "detail": "media-required blocks a text-only reply",
+        "evidence": {
+          "reasons": "media",
+          "mediaState": "🖼 还缺媒体"
+        }
+      },
+      {
+        "id": "media-text-enter-blocked",
+        "status": "pass",
+        "detail": "Enter is blocked for a text-only reply when media is required",
+        "evidence": {
+          "composer": "HDT_MEDIA_TEXT_ONLY"
+        }
+      },
+      {
+        "id": "media-picker-removed",
+        "status": "pass",
+        "detail": "the +媒体 button, hidden file picker and 1.5MB limit are gone",
+        "evidence": {
+          "mediaButton": false,
+          "fileInput": false
+        }
+      },
+      {
+        "id": "media-native-image-attachment-passes",
+        "status": "pass",
+        "detail": "a valid native DSH image attachment satisfies the media gate and the native send button becomes enabled",
+        "evidence": {
+          "mediaState": "🖼 媒体已满足",
+          "sendDisabled": false,
+          "sendLabel": "发送消息"
+        }
+      },
+      {
+        "id": "media-native-image-sends",
+        "status": "pass",
+        "detail": "reply with a native image attachment sends",
+        "evidence": {
+          "messages": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "id": "media-embed-initially-blocked",
+        "status": "pass",
+        "detail": "after send clears the draft, the next text-only reply is blocked again",
+        "evidence": {
+          "reasons": "media"
+        }
+      },
+      {
+        "id": "media-embed-passes",
+        "status": "pass",
+        "detail": "a media Markdown embed already present in the composer satisfies the media gate (no plugin picker needed)",
+        "evidence": {
+          "composerHead": "HDT_MEDIA_EMBED\n![tiny](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSnc",
+          "mediaState": "🖼 媒体已满足"
+        }
+      },
+      {
+        "id": "media-embed-sends",
+        "status": "pass",
+        "detail": "reply containing the media embed sends",
+        "evidence": {
+          "messages": [
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "id": "effort-reaches-threshold",
+        "status": "pass",
+        "detail": "continuous typing raises effort to 100 and unlocks sending",
+        "evidence": {
+          "effort": 100,
+          "effortText": "🔥 努力值 100/100"
+        }
+      },
+      {
+        "id": "effort-decays-on-pause",
+        "status": "pass",
+        "detail": "a pause longer than the 2.5s grace causes effort to decay below threshold and blocks again",
+        "evidence": {
+          "effort": 92.08800000000001,
+          "effortText": "🔥 努力值 92/100 ↓",
+          "reasons": "effort"
+        }
+      },
+      {
+        "id": "effort-paused-enter-blocked",
+        "status": "pass",
+        "detail": "Enter during decay is blocked and the draft remains",
+        "evidence": {
+          "composer": "HDT_ULTRA_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "id": "effort-recovers-with-typing",
+        "status": "pass",
+        "detail": "typing again raises effort back to 100 and unlocks",
+        "evidence": {
+          "effort": 100,
+          "composerTail": "aaaaaaaaaaaaaaaaaaaa",
+          "active": "DIV:true"
+        }
+      },
+      {
+        "id": "effort-sends-at-threshold",
+        "status": "pass",
+        "detail": "reply sends when effort reaches the threshold",
+        "evidence": {
+          "messages": [
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "id": "settings-written",
+        "status": "pass",
+        "detail": "settings are written to localStorage as mode=low, requireMedia=true, persistent=true",
+        "evidence": {
+          "storage": {
+            "mode": "low",
+            "requireMedia": true,
+            "persistent": true
+          }
+        }
+      },
+      {
+        "id": "settings-survive-reload",
+        "status": "pass",
+        "detail": "after page reload the dock and all three settings are restored from localStorage",
+        "evidence": {
+          "dock": true,
+          "mode": "low",
+          "mediaToggle": "true",
+          "persistentToggle": "true"
+        }
+      },
+      {
+        "id": "dispose-precondition-blocked",
+        "status": "pass",
+        "detail": "before dispose, Low mode blocks the fresh draft",
+        "evidence": {
+          "reasons": "time,media,effort"
+        }
+      },
+      {
+        "id": "dispose-removes-guard",
+        "status": "pass",
+        "detail": "api.dispose() removes the guard and listeners",
+        "evidence": {
+          "guard": false
+        }
+      },
+      {
+        "id": "dispose-allows-send",
+        "status": "pass",
+        "detail": "after dispose the native composer sends without the plugin guard",
+        "evidence": {
+          "messages": [
+            7,
+            8
+          ]
+        }
+      },
+      {
+        "id": "no-plugin-errors",
+        "status": "pass",
+        "detail": "no page errors and no plugin console errors",
+        "evidence": {
+          "errors": []
+        }
+      }
+    ],
+    "info": {
+      "signedIn": true,
+      "noticeClosed": true,
+      "consoleErrors": [],
+      "pluginErrors": []
+    }
+  }
+}
